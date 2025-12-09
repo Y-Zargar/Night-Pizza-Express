@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Night Pizza Express – Saarbrücken</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #020617;
+      --card: #ffffff;
+      --accent: #f97316;
+      --accent-soft: rgba(249,115,22,0.12);
+      --text: #0f172a;
+      --muted: #6b7280;
+      --radius-xl: 18px;
+      --shadow-soft: 0 18px 40px rgba(15,23,42,0.22);
+      --shadow-card: 0 10px 25px rgba(15,23,42,0.12);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top left, #1e293b, #020617 55%);
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(15,23,42,0.95),
+        rgba(15,23,42,0.80)
+      );
+      border-bottom: 1px solid rgba(148,163,184,0.2);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #fed7aa, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #0f172a;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-text span:first-child {
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .brand-text span:last-child {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: #e5e7eb;
+      padding: 0.35rem 0.55rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(249,115,22,0.14);
+      color: #fed7aa;
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      color: #111827;
+      font-weight: 600;
+      font-size: 0.85rem;
+      box-shadow: 0 12px 30px rgba(249,115,22,0.4);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-cta span {
+      font-size: 1rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      border: none;
+      background: none;
+      color: #e5e7eb;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 2.75rem 0 2.5rem;
+      border-bottom: 1px solid rgba(31,41,55,0.7);
+      background:
+        radial-gradient(circle at top left, rgba(248,250,252,0.07), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(248,250,252,0.05), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #9ca3af;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, #f97316, transparent);
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 3vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #fed7aa, #fb923c);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.97rem;
+      max-width: 32rem;
+      color: #d1d5db;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      color: #e5e7eb;
+      background: rgba(15,23,42,0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34,197,94,0.25);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 0.8rem 1.3rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      color: #111827;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 20px 45px rgba(249,115,22,0.5);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-secondary {
+      padding: 0.75rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.55);
+      background: rgba(15,23,42,0.7);
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-meta {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.68rem;
+      color: #6b7280;
+    }
+
+    .hero-meta-value {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #f97316, #be123c);
+      border-radius: 28px;
+      padding: 1.4rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      min-height: 230px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(248,250,252,0.15), transparent 58%),
+        radial-gradient(circle at bottom right, rgba(248,250,252,0.09), transparent 55%);
+      opacity: 0.9;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.2rem;
+      height: 100%;
+      color: #0f172a;
+    }
+
+    .hero-card-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.86);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .hero-card-chip span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .hero-card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-card-subtitle {
+      font-size: 0.82rem;
+      color: #111827;
+      opacity: 0.9;
+    }
+
+    .hero-card-grid {
+      margin-top: 0.6rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .hero-mini {
+      padding: 0.55rem 0.7rem;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.82);
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      box-shadow: 0 12px 25px rgba(15,23,42,0.22);
+    }
+
+    .hero-mini span:first-child {
+      font-weight: 600;
+    }
+
+    .hero-mini span:last-child {
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .hero-footer-pill {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.06);
+      border: 1px solid rgba(15,23,42,0.12);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 2.75rem 0;
+    }
+
+    section:nth-of-type(odd) {
+      background: rgba(15,23,42,0.96);
+    }
+
+    section:nth-of-type(even) {
+      background: #020617;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      max-width: 26rem;
+    }
+
+    /* MENU FILTERS */
+
+    .menu-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: rgba(15,23,42,0.8);
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(249,115,22,0.8);
+      color: #fed7aa;
+    }
+
+    /* MENU CARDS */
+
+    .menu-category {
+      margin-bottom: 2rem;
+    }
+
+    .menu-category-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .menu-category-title h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .menu-category-title span {
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .menu-category-desc {
+      font-size: 0.83rem;
+      color: #9ca3af;
+      margin-bottom: 0.75rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .menu-card {
+      background: #f9fafb;
+      color: var(--text);
+      border-radius: var(--radius-xl);
+      padding: 0.8rem 1rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      position: relative;
+    }
+
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .menu-card-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+
+    .menu-card-price {
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .menu-card-desc {
+      font-size: 0.82rem;
+      color: #4b5563;
+    }
+
+    .menu-tagline {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-top: 0.15rem;
+    }
+
+    /* ABOUT + CONTACT */
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 1.8rem;
+    }
+
+    @media (max-width: 860px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 24px;
+      padding: 1.3rem 1.4rem;
+      border: 1px solid rgba(148,163,184,0.4);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: #9ca3af;
+      margin-bottom: 0.9rem;
+    }
+
+    .list {
+      list-style: none;
+      font-size: 0.86rem;
+    }
+
+    .list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.25rem 0;
+      border-bottom: 1px dashed rgba(55,65,81,0.6);
+    }
+
+    .list li span:first-child {
+      color: #e5e7eb;
+    }
+
+    .list li span:last-child {
+      color: #9ca3af;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 0.6rem;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 600px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-item {
+      padding: 0.6rem 0.7rem;
+      border-radius: 16px;
+      background: #020617;
+      border: 1px solid rgba(148,163,184,0.35);
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+      margin-top: 0.1rem;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 1.5rem 0 2rem;
+      background: #020617;
+      border-top: 1px solid rgba(31,41,55,0.8);
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    /* BACK TO TOP */
+
+    .back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(15,23,42,0.9);
+      color: #e5e7eb;
+      box-shadow: 0 14px 35px rgba(15,23,42,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      font-size: 1.1rem;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-2px);
+    }
+
+    /* RESPONSIVE NAV */
+
+    @media (max-width: 720px) {
+      .nav-links {
+        position: fixed;
+        inset: 3.3rem 1rem auto 1rem;
+        background: rgba(15,23,42,0.98);
+        border-radius: 18px;
+        border: 1px solid rgba(148,163,184,0.4);
+        padding: 0.7rem;
+        flex-direction: column;
+        gap: 0.35rem;
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s, transform 0.2s;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-inner {
+        padding: 0.6rem 0;
+      }
+
+      .hero {
+        padding-top: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-logo">N</div>
+        <div class="brand-text">
+          <span>Night Pizza Express</span>
+          <span>Saarbrücken · seit spät bis sehr spät</span>
+        </div>
+      </a>
+
+      <nav>
+        <button class="nav-toggle" aria-label="Menü öffnen">☰</button>
+        <div class="nav-links">
+          <a href="#home" class="active">Start</a>
+          <a href="#menu">Speisekarte</a>
+          <a href="#about">Über uns</a>
+          <a href="#contact">Kontakt</a>
+          <button class="nav-cta" onclick="scrollToSection('menu')">
+            Online bestellen <span>➜</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">Bester Late-Night-Lieferdienst in Saarbrücken</div>
+        <h1 class="hero-title">
+          Heiße Pizza & Döner <span>bis 02:15 Uhr</span> direkt zu dir.
+        </h1>
+        <p class="hero-subtitle">
+          Night Pizza Express liefert dir frische Pizza, Döner, Burger und mehr –
+          jeden Abend von Dienstag bis Sonntag, direkt aus der Bergstraße&nbsp;21 in Saarbrücken.
+        </p>
+
+        <div class="hero-badges">
+          <div class="badge">
+            <span class="badge-dot"></span> Heute geöffnet ab 18:00 Uhr
+          </div>
+          <div class="badge">Lieferung · Abholung</div>
+          <div class="badge">Kartenzahlung &amp; Bar</div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToSection('menu')">
+            Zur Speisekarte
+            <span>🍕</span>
+          </button>
+          <button class="btn-secondary" onclick="scrollToSection('contact')">
+            Anfahrt &amp; Kontakt
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Adresse</span>
+            <span class="hero-meta-value">Bergstraße 21, 66115 Saarbrücken</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Öffnungszeiten Lieferung</span>
+            <span class="hero-meta-value">Di–So · 18:00 – 02:15 Uhr</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-hidden="true">
+        <div class="hero-card-inner">
+          <div>
+            <div class="hero-card-chip">
+              <span></span> Heute Empfehlung
+            </div>
+            <h2 class="hero-card-title">„Night Combo“</h2>
+            <p class="hero-card-subtitle">
+              Stelle dir dein perfektes Late-Night-Menü zusammen – Pizza, Döner oder Burger, dazu Fries &amp; Softdrink.
+            </p>
+
+            <div class="hero-card-grid">
+              <div class="hero-mini">
+                <span>Pizza Margherita</span>
+                <span>mit Tomatensauce &amp; Käse · ab 8,10&nbsp;€</span>
+              </div>
+              <div class="hero-mini">
+                <span>Döner</span>
+                <span>im Fladenbrot mit Fleisch &amp; Salat · 7,50&nbsp;€</span>
+              </div>
+              <div class="hero-mini">
+                <span>BBQ Bacon Burger</span>
+                <span>180g Rindfleisch-Patty · 10,00&nbsp;€</span>
+              </div>
+              <div class="hero-mini">
+                <span>Pizza Dolce</span>
+                <span>Dessertpizza mit Nutella &amp; Banane · 6,20&nbsp;€</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card-footer">
+            <div class="hero-footer-pill">
+              ⭐ 4,8 / 5 <span>·</span> Stammkunden lieben uns
+            </div>
+            <div style="font-size:0.76rem;">Liefergebiet: Saarbrücken & Umgebung</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Speisekarte</h2>
+          <p class="section-subtitle">
+            Eine Auswahl unserer beliebtesten Gerichte. Perfekt für den Hunger
+            am Abend – und in der Nacht.
+          </p>
+        </div>
+        <div class="menu-filter">
+          <button class="filter-btn active" data-filter="all">Alle</button>
+          <button class="filter-btn" data-filter="pizza">Pizza</button>
+          <button class="filter-btn" data-filter="doener">Döner &amp; Menüs</button>
+          <button class="filter-btn" data-filter="burger">Burger</button>
+          <button class="filter-btn" data-filter="pasta">Pasta</button>
+          <button class="filter-btn" data-filter="snacks">Snacks</button>
+          <button class="filter-btn" data-filter="drinks">Getränke</button>
+        </div>
+      </div>
+
+      <!-- Döner & Menüs -->
+      <div class="menu-category" data-category="doener">
+        <div class="menu-category-title">
+          <h3>Döner &amp; Menüs</h3>
+          <span>Beliebt bei unseren Stammkunden</span>
+        </div>
+        <p class="menu-category-desc">
+          Herzhaftes Dönerfleisch, knusprige Pommes und frische Salate – perfekt für den richtig großen Hunger.
+        </p>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Döner</h4>
+              <div class="menu-card-price">7,50&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">mit Dönerfleisch und Salat im Fladenbrot</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Döner-Box</h4>
+              <div class="menu-card-price">7,50&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">mit Dönerfleisch, Pommes frites und Sauce</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Menü 1</h4>
+              <div class="menu-card-price">ab 12,50&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">
+              Döner, Pommes frites und 1 alkoholfreies Getränk 0,33&nbsp;l nach Wahl
+            </p>
+            <p class="menu-tagline">Menü</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Menü 2</h4>
+              <div class="menu-card-price">ab 12,50&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">
+              Dürüm, Pommes frites und 1 alkoholfreies Getränk 0,33&nbsp;l nach Wahl
+            </p>
+            <p class="menu-tagline">Menü</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Salate -->
+      <div class="menu-category" data-category="snacks">
+        <div class="menu-category-title">
+          <h3>Salate</h3>
+          <span>Frisch &amp; knackig</span>
+        </div>
+        <p class="menu-category-desc">
+          Alle Salate werden mit einem Dressing deiner Wahl zubereitet.
+        </p>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Insalata Mista</h4>
+              <div class="menu-card-price">7,50&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">
+              mit Mais, Paprika, Karotten, grünem Salat, Tomaten und Gurken
+            </p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Insalata Contadino</h4>
+              <div class="menu-card-price">9,40&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">
+              mit Schafskäse, Oliven, Peperoni, Mais, Zwiebeln, grünem Salat, Tomaten und Gurken
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Pizza -->
+      <div class="menu-category" data-category="pizza">
+        <div class="menu-category-title">
+          <h3>Pizza</h3>
+          <span>37 Varianten · Käse &amp; Mozzarella</span>
+        </div>
+        <p class="menu-category-desc">
+          Unsere Pizzen werden frisch belegt und im Ofen goldbraun gebacken – perfekt zum Teilen oder alleine genießen.
+        </p>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Pizza Margherita</h4>
+              <div class="menu-card-price">ab 8,10&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">mit Tomatensauce und Käse</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Pizza Salami</h4>
+              <div class="menu-card-price">ab 10,00&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">mit Rindersalami</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Pizza Hawaii</h4>
+              <div class="menu-card-price">ab 10,60&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">mit Ananas und Schinken</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Pizza Quattro Stagioni</h4>
+              <div class="menu-card-price">ab 11,20&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">
+              mit Artischocken, Champignons, Schinken und Oliven
+            </p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Pizza Vilia</h4>
+              <div class="menu-card-price">ab 13,70&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">
+              mit Hähnchenbruststreifen, Zwiebeln, Paprika, Champignons, frischen Tomaten, Oliven,
+              Mais, Knoblauch und Oregano
+            </p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Pizza Hot Chicken (scharf)</h4>
+              <div class="menu-card-price">ab 11,80&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">mit Hähnchenstreifen und scharfer Note</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Pasta -->
+      <div class="menu-category" data-category="pasta">
+        <div class="menu-category-title">
+          <h3>Pasta</h3>
+          <span>6 Gerichte</span>
+        </div>
+        <p class="menu-category-desc">
+          Alle Gerichte werden mit einer Nudelsorte deiner Wahl zubereitet.
+        </p>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Pasta Rot</h4>
+              <div class="menu-card-price">7,50&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">mit Tomatensauce</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Pasta Bolognese</h4>
+              <div class="menu-card-price">8,00&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">mit Rinderhackfleisch</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Pasta Carbonara</h4>
+              <div class="menu-card-price">10,00&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">klassisch cremig mit Schinken</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Burger -->
+      <div class="menu-category" data-category="burger">
+        <div class="menu-category-title">
+          <h3>Burger &amp; Burger-Menüs</h3>
+          <span>Saftiges 180g Rindfleisch-Patty</span>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Hamburger</h4>
+              <div class="menu-card-price">8,70&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">
+              mit 180g Rinderhackfleisch-Patty, grünem Salat, Tomaten, Gurken, Zwiebeln und Spezialsauce
+            </p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">BBQ Bacon Burger</h4>
+              <div class="menu-card-price">10,00&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">
+              mit 180g Rinderhackfleisch-Patty, grünem Salat, Tomaten, Gurken,
+              Käse, Bacon, Zwiebeln und Barbecuesauce
+            </p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Bacon Egg Burger Menü</h4>
+              <div class="menu-card-price">ab 13,70&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">
+              mit Bacon, Spiegelei, grünem Salat, Tomaten, Gurken, Zwiebeln, Käse,
+              dazu Pommes frites &amp; 1 Softdrink
+            </p>
+            <p class="menu-tagline">Menü mit Getränk</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Chicken Nuggets Burger Menü</h4>
+              <div class="menu-card-price">ab 11,80&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">
+              mit Chicken Nuggets, grünem Salat, Tomaten, Gurken, Spezialsauce,
+              Pommes frites &amp; 1 Softdrink
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Snacks & Finger Food -->
+      <div class="menu-category" data-category="snacks">
+        <div class="menu-category-title">
+          <h3>Snacks &amp; Finger Food</h3>
+          <span>Perfekt zum Teilen</span>
+        </div>
+        <p class="menu-category-desc">
+          Von knusprigen Pommes bis Chicken Wings – ideal als Beilage oder kleiner Mitternachtssnack.
+        </p>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Pommes frites</h4>
+              <div class="menu-card-price">ab 3,00&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">klassische, knusprige Pommes</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Twister</h4>
+              <div class="menu-card-price">ab 4,40&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">gewürzte Spiral-Kartoffeln</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Chicken Wings (10 Stück)</h4>
+              <div class="menu-card-price">11,20&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">knusprige Hähnchenflügel</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Pizza Dolce</h4>
+              <div class="menu-card-price">6,20&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">
+              Dessertpizza mit Nutella, Bananen und Schlagsahne
+            </p>
+            <p class="menu-tagline">Dessert</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Getränke -->
+      <div class="menu-category" data-category="drinks">
+        <div class="menu-category-title">
+          <h3>Getränke</h3>
+          <span>Alkoholfrei &amp; alkoholisch</span>
+        </div>
+        <p class="menu-category-desc">
+          Erfrischende Softdrinks und ausgewählte alkoholische Getränke – perfekt gekühlt zu deinem Essen.
+        </p>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Coca-Cola 0,33&nbsp;l (Einweg)</h4>
+              <div class="menu-card-price">2,00&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">zzgl. Pfand, 0,33&nbsp;l Dose</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Coca-Cola Zero Sugar 1,0&nbsp;l (Mehrweg)</h4>
+              <div class="menu-card-price">3,00&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">zzgl. Pfand, PET Mehrwegflasche</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Fanta Orange 0,33&nbsp;l (Einweg)</h4>
+              <div class="menu-card-price">2,00&nbsp;€</div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Sprite 1,0&nbsp;l (Mehrweg)</h4>
+              <div class="menu-card-price">3,00&nbsp;€</div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Karlsberg UR-Pils 0,33&nbsp;l (Mehrweg)</h4>
+              <div class="menu-card-price">2,00&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">zzgl. Pfand, 4,8&nbsp;% vol. · ab 18</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Jack Daniels 0,7&nbsp;l</h4>
+              <div class="menu-card-price">29,90&nbsp;€</div>
+            </div>
+            <p class="menu-card-desc">40&nbsp;% vol. · ab 18</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / INFO -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Über Night Pizza Express</h2>
+          <p class="section-subtitle">
+            Seit vielen Jahren versorgen wir Saarbrücken mit heißer Pizza und allem,
+            was die Nacht noch besser macht.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <article class="card">
+          <h3 class="card-title">Öffnungszeiten &amp; Lieferung</h3>
+          <p class="card-subtitle">
+            Späte Schicht? Gaming-Nacht? Wir sind für dich da – von Dienstag bis Sonntag.
+          </p>
+          <ul class="list">
+            <li><span>Montag</span><span>Keine Lieferung</span></li>
+            <li><span>Dienstag</span><span>18:00 – 02:15</span></li>
+            <li><span>Mittwoch</span><span>18:00 – 02:15</span></li>
+            <li><span>Donnerstag</span><span>18:00 – 02:15</span></li>
+            <li><span>Freitag</span><span>18:00 – 02:15</span></li>
+            <li><span>Samstag</span><span>18:00 – 02:15</span></li>
+            <li><span>Sonntag</span><span>18:00 – 02:15</span></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">Impressum</h3>
+          <p class="card-subtitle">
+            Angaben gemäß Impressum des Lieferdienstes.
+          </p>
+          <div style="font-size:0.86rem;">
+            <p><strong>Night Pizza Express</strong></p>
+            <p>Bergstraße 21<br>66115 Saarbrücken</p>
+            <p style="margin-top:0.5rem;">
+              Vertretungsberechtigt: Ibrahim Ahmad Shad
+            </p>
+            <p style="margin-top:0.5rem;">Fax: 0800 202 07 702</p>
+            <p style="margin-top:0.5rem;">
+              Für Bestellungen bitte die Online-Bestellplattform oder Telefon nutzen.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Kontakt &amp; Anfahrt</h2>
+          <p class="section-subtitle">
+            Besuche uns in Saarbrücken-Burbach oder bestelle bequem online.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <article class="card">
+          <h3 class="card-title">Adresse &amp; Anfahrt</h3>
+          <p class="card-subtitle">
+            Unser Laden liegt gut erreichbar in der Bergstraße – nur wenige Minuten vom Zentrum entfernt.
+          </p>
+          <div style="height:260px;border-radius:18px;overflow:hidden;position:relative;background:#020617;">
+            <!-- Platzhalter-Map: hier kannst du später ein echtes Google-Maps-Embed einfügen -->
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.6rem;color:#9ca3af;font-size:0.85rem;">
+              <div style="padding:0.4rem 0.9rem;border-radius:999px;background:rgba(15,23,42,0.9);border:1px solid rgba(148,163,184,0.5);">
+                🧭 Karte folgt – Google Maps einbindbar
+              </div>
+              <div style="text-align:center;">
+                <strong>Night Pizza Express</strong><br>
+                Bergstraße 21, 66115 Saarbrücken
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">So erreichst du uns</h3>
+          <p class="card-subtitle">
+            Für Fragen zu Allergenen, größeren Bestellungen oder Feedback kannst du uns jederzeit kontaktieren.
+          </p>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <div class="contact-label">Adresse</div>
+              <div class="contact-value">
+                Bergstraße 21<br>66115 Saarbrücken
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Bestellung</div>
+              <div class="contact-value">
+                Bestelle bequem über deine Lieferplattform<br>
+                (z.&nbsp;B. Lieferando &amp; Co.).
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Öffnungszeiten</div>
+              <div class="contact-value">
+                Di–So · 18:00 – 02:15 Uhr<br>
+                Montag geschlossen
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Hinweis</div>
+              <div class="contact-value">
+                Alkoholische Getränke werden nur an Personen ab 18&nbsp;Jahren abgegeben.
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Night Pizza Express – Saarbrücken.</div>
+      <div>Designed mit ❤️ &amp; 🍕 für die Nacht.</div>
+    </div>
+  </footer>
+</div>
+
+<button class="back-to-top" aria-label="Nach oben scrollen">↑</button>
+
+<script>
+  // Scroll to section helper
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    window.scrollTo({
+      top: el.offsetTop - 70,
+      behavior: "smooth"
+    });
+  }
+
+  // Active nav link on scroll
+  const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
+  const sections = [...navLinks].map(link =>
+    document.querySelector(link.getAttribute("href"))
+  );
+
+  function updateActiveNav() {
+    const scrollPos = window.scrollY + 90;
+    let activeIndex = 0;
+
+    sections.forEach((section, index) => {
+      if (section && scrollPos >= section.offsetTop) {
+        activeIndex = index;
+      }
+    });
+
+    navLinks.forEach((link, index) => {
+      link.classList.toggle("active", index === activeIndex);
+    });
+  }
+
+  window.addEventListener("scroll", updateActiveNav);
+  window.addEventListener("load", updateActiveNav);
+
+  // Filter buttons for menu
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const categories = document.querySelectorAll(".menu-category");
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter;
+      filterButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      categories.forEach(cat => {
+        const catType = cat.dataset.category;
+        if (filter === "all" || filter === catType) {
+          cat.style.display = "block";
+        } else {
+          cat.style.display = "none";
+        }
+      });
+    });
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.querySelector(".nav-toggle");
+  const navLinksContainer = document.querySelector(".nav-links");
+
+  navToggle.addEventListener("click", () => {
+    navLinksContainer.classList.toggle("open");
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      navLinksContainer.classList.remove("open");
+    });
+  });
+
+  // Back to top button
+  const backToTop = document.querySelector(".back-to-top");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 450) {
+      backToTop.classList.add("visible");
+    } else {
+      backToTop.classList.remove("visible");
+    }
+  });
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Year in footer
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
